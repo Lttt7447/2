@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生网络游戏沉迷情况调查问卷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #fdfaf6;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="3" fill="%23e9d9c9" opacity="0.4"/></svg>');
+            background-repeat: repeat;
+        }
+
+        .progress-container {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 10px 0;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+        .progress-text {
+            text-align: center;
+            font-size: 14px;
+            color: #b8a994;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #f6eee3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #d2b494;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f6eee3;
+        }
+
+        .bear-title {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .bear-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="35" cy="40" r="8" fill="%238c7851"/><circle cx="65" cy="40" r="8" fill="%238c7851"/><circle cx="32" cy="38" r="2" fill="white"/><circle cx="62" cy="38" r="2" fill="white"/><path d="M40 60 Q50 70 60 60" stroke="%238c7851" stroke-width="3" fill="none"/></svg>');
+        }
+
+        .bear-title h1 {
+            color: #8c7851;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b8a994;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .notice {
+            background-color: #fcf8f1;
+            padding: 20px;
+            border-left: 6px solid #d2b494;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            color: #9a8263;
+            font-size: 15px;
+        }
+
+        .question-group {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f6f1eb;
+        }
+
+        .question {
+            font-weight: 600;
+            color: #8c7851;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .options {
+            padding-left: 5px;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #776957;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: #d2b494;
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            height: 110px;
+            padding: 14px;
+            border: 1px solid #f0e6d9;
+            border-radius: 14px;
+            resize: none;
+            font-size: 15px;
+            background-color: #fcfaf6;
+            outline: none;
+            transition: border 0.3s;
+        }
+        textarea:focus {
+            border-color: #d2b494;
+        }
+
+        /* 新版量表样式 */
+        .score-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fcf8f1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .score-text {
+            font-size: 15px;
+            color: #776957;
+            flex: 1;
+        }
+        .score-options {
+            display: flex;
+            gap: 18px;
+        }
+        .score-item {
+            text-align: center;
+            font-size: 13px;
+            color: #9a8263;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: #d2b494;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #c4a482;
+            transform: translateY(-2px);
+        }
+
+        #resultArea {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fcf8f1;
+            border-radius: 14px;
+            display: none;
+        }
+        #resultText {
+            white-space: pre-wrap;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-container">
+            <div class="progress-text">已完成：<span id="progress-num">0</span> / 16 题</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="bear-title">
+            <div class="bear-icon"></div>
+            <h1>大学生网络游戏沉迷情况调查问卷</h1>
+        </div>
+        <p class="subtitle">本问卷仅用于学术研究 · 数据严格保密 · 感谢你的真诚回答</p>
+
+        <div class="notice">
+            <strong>填写说明：</strong> 问卷匿名作答，请根据你的真实情况选择；标有 <span style="color:red">*</span> 为必答题。<br>
+            评分题：1=完全不符合，2=不太符合，3=一般，4=比较符合，5=完全符合
+        </div>
+
+        <form id="surveyForm">
+            <!-- 基本信息 -->
+            <div class="question-group">
+                <p class="question">1. 你的性别：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="gender" value="男" required> 男</div>
+                    <div class="option-item"><input type="radio" name="gender" value="女"> 女</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">2. 你所在年级：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="grade" value="大一" required> 大一</div>
+                    <div class="option-item"><input type="radio" name="grade" value="大二"> 大二</div>
+                    <div class="option-item"><input type="radio" name="grade" value="大三"> 大三</div>
+                    <div class="option-item"><input type="radio" name="grade" value="大四"> 大四</div>
+                    <div class="option-item"><input type="radio" name="grade" value="研究生及以上"> 研究生及以上</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">3. 你所学专业类别：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="major" value="文史类" required> 文史类</div>
+                    <div class="option-item"><input type="radio" name="major" value="理工类"> 理工类</div>
+                    <div class="option-item"><input type="radio" name="major" value="艺术类"> 艺术类</div>
+                    <div class="option-item"><input type="radio" name="major" value="体育类"> 体育类</div>
+                    <div class="option-item"><input type="radio" name="major" value="其他"> 其他</div>
+                </div>
+            </div>
+
+            <!-- 游戏行为 -->
+            <div class="question-group">
+                <p class="question">4. 你是否玩网络游戏？*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="playGame" value="是，经常玩" required> 是，经常玩</div>
+                    <div class="option-item"><input type="radio" name="playGame" value="偶尔玩"> 偶尔玩</div>
+                    <div class="option-item"><input type="radio" name="playGame" value="以前玩，现在不玩"> 以前玩，现在不玩</div>
+                    <div class="option-item"><input type="radio" name="playGame" value="从不玩"> 从不玩</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">5. 平均每天玩游戏时长：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="time" value="1小时以内" required> 1小时以内</div>
+                    <div class="option-item"><input type="radio" name="time" value="1~2小时"> 1~2小时</div>
+                    <div class="option-item"><input type="radio" name="time" value="2~4小时"> 2~4小时</div>
+                    <div class="option-item"><input type="radio" name="time" value="4小时以上"> 4小时以上</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">6. 通常玩游戏的时间段（可多选）：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="checkbox" name="period" value="上课时间" required> 上课时间</div>
+                    <div class="option-item"><input type="checkbox" name="period" value="课余空闲时间"> 课余空闲时间</div>
+                    <div class="option-item"><input type="checkbox" name="period" value="深夜/凌晨"> 深夜/凌晨</div>
+                    <div class="option-item"><input type="checkbox" name="period" value="周末节假日"> 周末节假日</div>
+                    <div class="option-item"><input type="checkbox" name="period" value="熬夜通宵玩"> 熬夜通宵玩</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">7. 主要玩的游戏类型（可多选）：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="checkbox" name="gameType" value="MOBA类" required> MOBA类（王者/LOL等）</div>
+                    <div class="option-item"><input type="checkbox" name="gameType" value="吃鸡/射击类"> 吃鸡/射击类</div>
+                    <div class="option-item"><input type="checkbox" name="gameType" value="角色扮演类"> 角色扮演类</div>
+                    <div class="option-item"><input type="checkbox" name="gameType" value="休闲益智类"> 休闲益智类</div>
+                    <div class="option-item"><input type="checkbox" name="gameType" value="卡牌/养成类"> 卡牌/养成类</div>
+                </div>
+            </div>
+
+            <!-- ========== 已换新格式的 8 / 9 / 10 题 ========== -->
+            <div class="question-group">
+                <p class="question">8. 请根据自身情况打分（1-5分）：*</p>
+                <div class="score-row">
+                    <div class="score-text">玩游戏后，难以停止下来</div>
+                    <div class="score-options">
+                        <div class="score-item"><input type="radio" name="q8" value="1" required>1</div>
+                        <div class="score-item"><input type="radio" name="q8" value="2">2</div>
+                        <div class="score-item"><input type="radio" name="q8" value="3">3</div>
+                        <div class="score-item"><input type="radio" name="q8" value="4">4</div>
+                        <div class="score-item"><input type="radio" name="q8" value="5">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">9. 请根据自身情况打分（1-5分）：*</p>
+                <div class="score-row">
+                    <div class="score-text">因玩游戏，经常牺牲睡眠时间</div>
+                    <div class="score-options">
+                        <div class="score-item"><input type="radio" name="q9" value="1" required>1</div>
+                        <div class="score-item"><input type="radio" name="q9" value="2">2</div>
+                        <div class="score-item"><input type="radio" name="q9" value="3">3</div>
+                        <div class="score-item"><input type="radio" name="q9" value="4">4</div>
+                        <div class="score-item"><input type="radio" name="q9" value="5">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">10. 请根据自身情况打分（1-5分）：*</p>
+                <div class="score-row">
+                    <div class="score-text">想减少游戏时间，但控制不住自己</div>
+                    <div class="score-options">
+                        <div class="score-item"><input type="radio" name="q10" value="1" required>1</div>
+                        <div class="score-item"><input type="radio" name="q10" value="2">2</div>
+                        <div class="score-item"><input type="radio" name="q10" value="3">3</div>
+                        <div class="score-item"><input type="radio" name="q10" value="4">4</div>
+                        <div class="score-item"><input type="radio" name="q10" value="5">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 影响与认知 -->
+            <div class="question-group">
+                <p class="question">11. 游戏对你的学习成绩影响：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="effectStudy" value="严重下滑" required> 严重下滑</div>
+                    <div class="option-item"><input type="radio" name="effectStudy" value="轻微下滑"> 轻微下滑</div>
+                    <div class="option-item"><input type="radio" name="effectStudy" value="无影响"> 无影响</div>
+                    <div class="option-item"><input type="radio" name="effectStudy" value="无负面影响，甚至提升"> 无负面影响，甚至提升</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">12. 游戏对你的社交生活影响：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="effectSocial" value="很少现实社交，只玩游戏" required> 很少现实社交，只玩游戏</div>
+                    <div class="option-item"><input type="radio" name="effectSocial" value="现实社交减少"> 现实社交减少</div>
+                    <div class="option-item"><input type="radio" name="effectSocial" value="无明显变化"> 无明显变化</div>
+                    <div class="option-item"><input type="radio" name="effectSocial" value="游戏拓展了社交圈"> 游戏拓展了社交圈</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">13. 大学生沉迷游戏的主要原因（可多选）：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="checkbox" name="reason" value="学习压力大，寻求放松" required> 学习压力大，寻求放松</div>
+                    <div class="option-item"><input type="checkbox" name="reason" value="孤独无聊，打发时间"> 孤独无聊，打发时间</div>
+                    <div class="option-item"><input type="checkbox" name="reason" value="自制力薄弱"> 自制力薄弱</div>
+                    <div class="option-item"><input type="checkbox" name="reason" value="游戏设计极具吸引力"> 游戏设计极具吸引力</div>
+                    <div class="option-item"><input type="checkbox" name="reason" value="跟风从众，同学都在玩"> 跟风从众，同学都在玩</div>
+                    <div class="option-item"><input type="checkbox" name="reason" value="缺乏健康的娱乐方式"> 缺乏健康的娱乐方式</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">14. 是否需要干预游戏沉迷：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="radio" name="intervene" value="非常需要" required> 非常需要</div>
+                    <div class="option-item"><input type="radio" name="intervene" value="可以适当干预"> 可以适当干预</div>
+                    <div class="option-item"><input type="radio" name="intervene" value="不需要，个人自由"> 不需要，个人自由</div>
+                    <div class="option-item"><input type="radio" name="intervene" value="无所谓"> 无所谓</div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <p class="question">15. 最有效的防沉迷方式（可多选）：*</p>
+                <div class="options">
+                    <div class="option-item"><input type="checkbox" name="solve" value="加强自我约束" required> 加强自我约束</div>
+                    <div class="option-item"><input type="checkbox" name="solve" value="学校开展教育引导"> 学校开展教育引导</div>
+                    <div class="option-item"><input type="checkbox" name="solve" value="家长监督提醒"> 家长监督提醒</div>
+                    <div class="option-item"><input type="checkbox" name="solve" value="游戏官方强制限时"> 游戏官方强制限时</div>
+                    <div class="option-item"><input type="checkbox" name="solve" value="丰富校园文体活动"> 丰富校园文体活动</div>
+                </div>
+            </div>
+
+            <div class="question-group" style="border-bottom:none;">
+                <p class="question">16. 你对预防大学生游戏沉迷有什么建议？（选填）</p>
+                <div class="options">
+                    <textarea name="suggestion" placeholder="欢迎写下你的想法～"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🐻‍❄️ 提交问卷</button>
+        </form>
+
+        <div id="resultArea">
+            <h3 style="color:#8c7851; margin-bottom:10px;">✅ 提交成功！填写结果如下：</h3>
+            <div id="resultText"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('surveyForm');
+        const progressBar = document.getElementById('progressBar');
+        const progressNum = document.getElementById('progress-num');
+        const resultArea = document.getElementById('resultArea');
+        const resultText = document.getElementById('resultText');
+        const totalQuestions = 16;
+
+        const allInputs = form.querySelectorAll('input, textarea');
+        allInputs.forEach(input => {
+            input.addEventListener('change', updateProgress);
+            input.addEventListener('input', updateProgress);
+        });
+
+        function updateProgress() {
+            let answered = 0;
+            form.querySelectorAll('.question-group').forEach(group => {
+                const inputs = group.querySelectorAll('input, textarea');
+                for (let input of inputs) {
+                    if ((input.type === 'radio' || input.type === 'checkbox') && input.checked) {
+                        answered++; break;
+                    }
+                    if (input.tagName === 'TEXTAREA' && input.value.trim() !== '') {
+                        answered++; break;
+                    }
+                }
+            });
+            const percent = (answered / totalQuestions) * 100;
+            progressBar.style.width = percent + '%';
+            progressNum.textContent = answered;
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let res = '';
+
+            function getVal(name) {
+                const sel = document.querySelector(`input[name="${name}"]:checked`);
+                return sel ? sel.value : '未选择';
+            }
+
+            function getCheck(name) {
+                const list = document.querySelectorAll(`input[name="${name}"]:checked`);
+                return list.length > 0 ? Array.from(list).map(i=>i.value).join('，') : '未选择';
+            }
+
+            res += "1. 性别：" + getVal("gender") + "\n";
+            res += "2. 年级：" + getVal("grade") + "\n";
+            res += "3. 专业类别：" + getVal("major") + "\n";
+            res += "4. 是否玩游戏：" + getVal("playGame") + "\n";
+            res += "5. 每日游戏时长：" + getVal("time") + "\n";
+            res += "6. 玩游戏时间段：" + getCheck("period") + "\n";
+            res += "7. 游戏类型：" + getCheck("gameType") + "\n";
+            res += "8. 玩游戏难以停止：" + getVal("q8") + "\n";
+            res += "9. 牺牲睡眠时间：" + getVal("q9") + "\n";
+            res += "10. 控制不住想玩：" + getVal("q10") + "\n";
+            res += "11. 对学习影响：" + getVal("effectStudy") + "\n";
+            res += "12. 对社交影响：" + getVal("effectSocial") + "\n";
+            res += "13. 沉迷原因：" + getCheck("reason") + "\n";
+            res += "14. 是否需要干预：" + getVal("intervene") + "\n";
+            res += "15. 有效防沉迷方式：" + getCheck("solve") + "\n";
+            res += "16. 建议：" + (form.suggestion.value || '无') + "\n";
+
+            resultText.innerText = res;
+            resultArea.style.display = "block";
+        });
+    </script>
+</body>
+</html>
